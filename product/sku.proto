@@ -2,7 +2,7 @@ syntax = "proto3";
 
 package product;
 
-option go_package = "rpc-server/proto/product;product";
+option go_package = "github.com/andywang2011/rpc-proto/product;product";
 
 service SkuService {
   rpc GetSkus (GetSkuReq) returns (GetSkuResp);

@@ -2,7 +2,7 @@ syntax = "proto3";
 
 package order;
 
-option go_package = "rpc-server/proto/order;order";
+option go_package = "github.com/annyang2011/rpc-proto/order;order";
 
 message Product {
   string product_id = 1;
