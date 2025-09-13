@@ -1,0 +1,37 @@
+syntax = "proto3";
+
+package product;
+
+option go_package = "rpc-server/proto/product;product";
+
+service SkuService {
+  rpc GetSkus (GetSkuReq) returns (GetSkuResp);
+  rpc ListSkus (ListSkuReq) returns (ListSkuResp);
+}
+
+message GetSkuReq {
+  string product_id = 1; // 产品 ID
+}
+
+message ListSkuResp {
+  Product product = 1;   // 返回产品信息
+}
+
+// 获取产品列表
+message ListSkuReq {
+  int32 page = 1;        // 分页页码
+  int32 page_size = 2;   // 分页大小
+}
+
+message GetSkuResp {
+  repeated Product products = 1; // 产品数组
+  int32 total = 2;               // 总条数
+}
+
+message Product {
+  string product_id = 1;
+  string name = 2;
+  double price = 3;
+  string description = 4;
+  repeated string tags = 5;
+}

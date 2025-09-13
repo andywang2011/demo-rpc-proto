@@ -1,0 +1,28 @@
+syntax = "proto3";
+
+package order;
+
+option go_package = "rpc-server/proto/order;order";
+
+import "order/order_common.proto";
+
+service OrderService {
+  rpc CreateOrder (CreateOrderReq) returns (CreateOrderResp);
+}
+
+message CreateOrderReq {
+  string customer_id = 1;
+  int32 quantity = 2;
+  Product product = 3;
+  repeated string tags = 4;
+  repeated Item items = 5;
+  map<string,string> extra = 6;
+}
+
+message CreateOrderResp {
+  string order_id = 1;
+  string status = 2;
+  double total_price = 3;
+  CustomerInfo customer = 4;
+  repeated ItemSummary summaries = 5;
+}

@@ -1,0 +1,26 @@
+syntax = "proto3";
+
+package order;
+
+option go_package = "rpc-server/proto/order;order";
+
+message Product {
+  string product_id = 1;
+  string name = 2;
+  int64 price = 3;
+}
+
+message Item {
+  string sku_id = 1;
+  int32 quantity = 2;
+}
+
+message CustomerInfo {
+  string name = 1;
+  string email = 2;
+}
+
+message ItemSummary {
+  string sku_id = 1;
+  int64 subtotal = 2;
+}
