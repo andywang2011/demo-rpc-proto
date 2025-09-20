@@ -1,0 +1,19 @@
+syntax = "proto3";
+
+package order;
+
+option go_package = "github.com/andywang2011/rpc-proto/chat;chat";
+
+service FriendService {
+  rpc List (ListReq) returns (ListResp);
+}
+
+message ListReq {
+  int32 page = 1;
+  int32 size = 2;
+}
+
+message ListResp {
+  uint64 user_id = 1;
+  uint64 friend_id = 2;
+}
