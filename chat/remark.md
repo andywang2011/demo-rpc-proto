@@ -67,3 +67,23 @@ select * from friend_relation where user_id = 101 AND relation = 1;
 ```
 取交集就是共同的好友
 
+### 3.5 微博关注和粉丝
+
+```mysql
+### 关注表
+CREATE TABLE follow_relation1 (
+    user_id   BIGINT NOT NULL, -- 谁
+    follow_id BIGINT NOT NULL, -- 关注了谁
+    create_time DATETIME NOT NULL,
+    PRIMARY KEY (user_id, follow_id)
+);
+
+### 粉丝表
+CREATE TABLE follow_relation2 (
+     follow_id BIGINT NOT NULL, -- 关注了谁
+     user_id   BIGINT NOT NULL, -- 谁
+     create_time DATETIME NOT NULL,
+     PRIMARY KEY (follow_id, user_id)
+);
+
+```
