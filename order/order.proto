@@ -7,27 +7,40 @@ option go_package = "github.com/andywang2011/rpc-proto/order;order";
 import "order/order_common.proto";
 
 service OrderListService {
+  // OrderList queries order summary list by request filter.
   rpc OrderList (OrderListReq) returns (OrderListResp);
 }
 
-// .proto 文件里字段后面的 数字（1、2、3、4、5、6） 叫做 field number（字段编号），它们非常重要，不是随便写的。
-// 如果以后你要扩展接口，可以新增字段，但不要随意修改已有字段的编号，否则老客户端/老服务端解析会出错。
+// Backward compatibility:
+// - Existing field numbers MUST NOT be changed.
+// - New fields can only be appended with new field numbers.
 
 message OrderListReq {
-  string customer_id = 1;                // 字符串
-  int32 quantity = 2;                    // 数字
-  Product product = 3;                   // 对象
-  repeated string tags = 4;              // 数组（字符串）
-  repeated Item items = 5;               // 数组（对象）
-  map<string, string> extra = 6;         // map 字段（可选，存扩展参数）
+  // customer_id is the customer unique id.
+  string customer_id = 1;
+  // quantity is the requested quantity filter.
+  int32 quantity = 2;
+  // product is optional product condition.
+  Product product = 3;
+  // tags is optional filtering tags.
+  repeated string tags = 4;
+  // items is optional item conditions.
+  repeated Item items = 5;
+  // extra contains non-breaking extension key-values.
+  map<string, string> extra = 6;
 }
 
 message OrderListResp {
+  // order_id is order unique id.
   string order_id = 1;
+  // status is order status string.
   string status = 2;
-  int64 total_price = 3;                // 数字
-  CustomerInfo customer = 4;             // 对象
-  repeated ItemSummary summaries = 5;    // 数组
+  // total_price is total amount in minor unit.
+  int64 total_price = 3;
+  // customer is customer summary info.
+  CustomerInfo customer = 4;
+  // summaries is item level summary list.
+  repeated ItemSummary summaries = 5;
 }
 
 

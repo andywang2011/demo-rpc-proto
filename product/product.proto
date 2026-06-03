@@ -5,27 +5,34 @@ package product;
 option go_package = "github.com/andywang2011/rpc-proto/product;product";
 
 service ProductService {
+  // GetProduct returns product detail by product id.
   rpc GetProduct (GetProductReq) returns (GetProductResp);
+  // ListProducts returns product list by paging query.
   rpc ListProducts (ListProductsReq) returns (ListProductsResp);
 }
 
 message GetProductReq {
-  string product_id = 1; // 产品 ID
+  // product_id is product unique id.
+  string product_id = 1;
 }
 
 message GetProductResp {
-  Product product = 1;   // 返回产品信息
+  // product is matched product detail.
+  Product product = 1;
 }
 
-// 获取产品列表
 message ListProductsReq {
-  int32 page = 1;        // 分页页码
-  int32 page_size = 2;   // 分页大小
+  // page starts from 1.
+  int32 page = 1;
+  // page_size is requested page size.
+  int32 page_size = 2;
 }
 
 message ListProductsResp {
-  repeated Product products = 1; // 产品数组
-  int32 total = 2;               // 总条数
+  // products is paged product list.
+  repeated Product products = 1;
+  // total is total count for current query.
+  int32 total = 2;
 }
 
 message Product {

@@ -7,22 +7,34 @@ option go_package = "github.com/andywang2011/rpc-proto/order;order";
 import "order/order_common.proto";
 
 service OrderService {
+  // CreateOrder creates an order from request payload.
   rpc CreateOrder (CreateOrderReq) returns (CreateOrderResp);
 }
 
 message CreateOrderReq {
+  // customer_id is the customer unique id.
   string customer_id = 1;
+  // quantity is requested order quantity.
   int32 quantity = 2;
+  // product carries ordered product information.
   Product product = 3;
+  // tags is optional feature tags.
   repeated string tags = 4;
+  // items is optional item list.
   repeated Item items = 5;
+  // extra contains non-breaking extension key-values.
   map<string,string> extra = 6;
 }
 
 message CreateOrderResp {
+  // order_id is created order id.
   string order_id = 1;
+  // status is order status.
   string status = 2;
+  // total_price is order total amount.
   double total_price = 3;
+  // customer is customer summary info.
   CustomerInfo customer = 4;
+  // summaries contains item level subtotal details.
   repeated ItemSummary summaries = 5;
 }

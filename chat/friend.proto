@@ -1,19 +1,24 @@
 syntax = "proto3";
 
-package order;
+package chat;
 
 option go_package = "github.com/andywang2011/rpc-proto/chat;chat";
 
 service FriendService {
+  // List returns friend relations under current query window.
   rpc List (ListReq) returns (ListResp);
 }
 
 message ListReq {
+  // page starts from 1.
   int32 page = 1;
+  // size is the requested page size.
   int32 size = 2;
 }
 
 message ListResp {
+  // user_id is the owner user id.
   uint64 user_id = 1;
+  // friend_id is the related friend user id.
   uint64 friend_id = 2;
 }
