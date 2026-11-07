@@ -5,20 +5,27 @@ package chat;
 option go_package = "github.com/andywang2011/rpc-proto/chat;chat";
 
 service FriendService {
-  // List returns friend relations under current query window.
+  // List returns friend relations for the caller (x-user-id metadata).
   rpc List (ListReq) returns (ListResp);
 }
 
 message ListReq {
   // page starts from 1.
   int32 page = 1;
-  // size is the requested page size.
+  // size is the requested page size (max 100).
   int32 size = 2;
 }
 
-message ListResp {
+message Friend {
   // user_id is the owner user id.
   uint64 user_id = 1;
   // friend_id is the related friend user id.
   uint64 friend_id = 2;
+}
+
+message ListResp {
+  // friends is the paged friend list.
+  repeated Friend friends = 1;
+  // total is total friend count for the owner.
+  int32 total = 2;
 }

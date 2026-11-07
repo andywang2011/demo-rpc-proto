@@ -4,9 +4,20 @@ package order;
 
 option go_package = "github.com/andywang2011/rpc-proto/order;order";
 
+// OrderStatus is the lifecycle state of an order.
+enum OrderStatus {
+  ORDER_STATUS_UNSPECIFIED = 0;
+  ORDER_STATUS_CREATED = 1;
+  ORDER_STATUS_PAID = 2;
+  ORDER_STATUS_CANCELLED = 3;
+  ORDER_STATUS_REFUNDED = 4;
+}
+
 message Product {
   string product_id = 1;
   string name = 2;
+  // price is catalog unit price in fen (smallest currency unit). Ignored on create;
+  // the server prices from product/sku tables.
   int64 price = 3;
 }
 
@@ -22,5 +33,6 @@ message CustomerInfo {
 
 message ItemSummary {
   string sku_id = 1;
+  // subtotal is line amount in fen.
   int64 subtotal = 2;
 }

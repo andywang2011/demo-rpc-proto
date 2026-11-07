@@ -5,33 +5,43 @@ package product;
 option go_package = "github.com/andywang2011/rpc-proto/product;product";
 
 service SkuService {
-  rpc GetSkus (GetSkuReq) returns (GetSkuResp);
+  // GetSku returns a single SKU by product_id and optional sku_id.
+  rpc GetSku (GetSkuReq) returns (GetSkuResp);
+  // ListSkus returns paged SKUs.
   rpc ListSkus (ListSkuReq) returns (ListSkuResp);
 }
 
 message GetSkuReq {
-  string product_id = 1; // 产品 ID
-}
-
-message ListSkuResp {
-  Sku sku = 1;   // 返回产品信息
-}
-
-// 获取产品列表
-message ListSkuReq {
-  int32 page = 1;        // 分页页码
-  int32 page_size = 2;   // 分页大小
+  // product_id scopes the lookup.
+  string product_id = 1;
+  // sku_id is the SKU unique id; when empty, returns the primary SKU for the product.
+  string sku_id = 2;
 }
 
 message GetSkuResp {
-  repeated Sku skus = 1; // 产品数组
-  int32 total = 2;               // 总条数
+  Sku sku = 1;
+}
+
+message ListSkuReq {
+  // product_id optionally filters by product.
+  string product_id = 1;
+  // page starts from 1.
+  int32 page = 2;
+  // page_size is requested page size (max 100).
+  int32 page_size = 3;
+}
+
+message ListSkuResp {
+  repeated Sku skus = 1;
+  int32 total = 2;
 }
 
 message Sku {
-  string product_id = 1;
-  string name = 2;
-  double price = 3;
-  string description = 4;
-  repeated string tags = 5;
+  string sku_id = 1;
+  string product_id = 2;
+  string name = 3;
+  // price is unit price in fen.
+  int64 price = 4;
+  string description = 5;
+  repeated string tags = 6;
 }

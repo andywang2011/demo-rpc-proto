@@ -11,10 +11,6 @@ service OrderListService {
   rpc OrderList (OrderListReq) returns (OrderListResp);
 }
 
-// Backward compatibility:
-// - Existing field numbers MUST NOT be changed.
-// - New fields can only be appended with new field numbers.
-
 message OrderListReq {
   // customer_id is the customer unique id.
   string customer_id = 1;
@@ -28,19 +24,28 @@ message OrderListReq {
   repeated Item items = 5;
   // extra contains non-breaking extension key-values.
   map<string, string> extra = 6;
+  // page starts from 1.
+  int32 page = 7;
+  // page_size is requested page size (max 100).
+  int32 page_size = 8;
 }
 
 message OrderListResp {
+  // orders is the paged order summary list.
+  repeated OrderSummary orders = 1;
+  // total is total matching count.
+  int32 total = 2;
+}
+
+message OrderSummary {
   // order_id is order unique id.
   string order_id = 1;
-  // status is order status string.
-  string status = 2;
-  // total_price is total amount in minor unit.
+  // status is order status.
+  OrderStatus status = 2;
+  // total_price is total amount in fen.
   int64 total_price = 3;
   // customer is customer summary info.
   CustomerInfo customer = 4;
   // summaries is item level summary list.
   repeated ItemSummary summaries = 5;
 }
-
-
