@@ -2,7 +2,7 @@ syntax = "proto3";
 
 package refund;
 
-option go_package = "github.com/andywang2011/rpc-proto/refund;refund";
+option go_package = "github.com/andywang2011/demo-rpc-proto/refund;refund";
 
 import "refund/refund_common.proto";
 

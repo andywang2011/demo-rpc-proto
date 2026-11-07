@@ -1,8 +1,8 @@
-# rpc-proto
+# demo-rpc-proto
 
-Protocol contracts for `rpc-server` and `mcp-client`.
+Protocol contracts for `demo-rpc-server` and `demo-mcp-client`.
 
-Module: `github.com/andywang2011/rpc-proto`
+Module: `github.com/andywang2011/demo-rpc-proto`
 
 ## Compatibility Rules
 
@@ -28,4 +28,4 @@ protoc --go_out=. --go_opt=paths=source_relative \
   order/*.proto product/*.proto chat/*.proto refund/*.proto
 ```
 
-Consumers depend on this module (local workspace `replace` to `./rpc-proto`).
+Consumers depend on this module (local workspace `replace` to `./demo-rpc-proto`).

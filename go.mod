@@ -1,4 +1,4 @@
-module github.com/andywang2011/rpc-proto
+module github.com/andywang2011/demo-rpc-proto
 
 go 1.27.3
 
