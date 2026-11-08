@@ -27,9 +27,7 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type ProductServiceClient interface {
-	// GetProduct returns product detail by product id.
 	GetProduct(ctx context.Context, in *GetProductReq, opts ...grpc.CallOption) (*GetProductResp, error)
-	// ListProducts returns product list by paging query.
 	ListProducts(ctx context.Context, in *ListProductsReq, opts ...grpc.CallOption) (*ListProductsResp, error)
 }
 
@@ -63,9 +61,7 @@ func (c *productServiceClient) ListProducts(ctx context.Context, in *ListProduct
 // All implementations must embed UnimplementedProductServiceServer
 // for forward compatibility
 type ProductServiceServer interface {
-	// GetProduct returns product detail by product id.
 	GetProduct(context.Context, *GetProductReq) (*GetProductResp, error)
-	// ListProducts returns product list by paging query.
 	ListProducts(context.Context, *ListProductsReq) (*ListProductsResp, error)
 	mustEmbedUnimplementedProductServiceServer()
 }

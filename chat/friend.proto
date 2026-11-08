@@ -4,28 +4,30 @@ package chat;
 
 option go_package = "github.com/andywang2011/demo-rpc-proto/chat;chat";
 
+// FriendService is a minimal demo chat friend API (at most 2 RPCs).
 service FriendService {
-  // List returns friend relations for the caller (x-user-id metadata).
   rpc List (ListReq) returns (ListResp);
+  rpc Add (AddReq) returns (AddResp);
 }
 
 message ListReq {
-  // page starts from 1.
-  int32 page = 1;
-  // size is the requested page size (max 100).
-  int32 size = 2;
+  uint64 user_id = 1; // 用户 ID（也可从 metadata x-user-id 读取）
 }
 
 message Friend {
-  // user_id is the owner user id.
-  uint64 user_id = 1;
-  // friend_id is the related friend user id.
-  uint64 friend_id = 2;
+  uint64 user_id = 1;   // 用户 ID
+  uint64 friend_id = 2; // 好友 ID
 }
 
 message ListResp {
-  // friends is the paged friend list.
   repeated Friend friends = 1;
-  // total is total friend count for the owner.
-  int32 total = 2;
+}
+
+message AddReq {
+  uint64 user_id = 1;   // 用户 ID
+  uint64 friend_id = 2; // 好友 ID
+}
+
+message AddResp {
+  Friend friend = 1;
 }

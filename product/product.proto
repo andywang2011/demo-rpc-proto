@@ -4,42 +4,32 @@ package product;
 
 option go_package = "github.com/andywang2011/demo-rpc-proto/product;product";
 
+// ProductService is a minimal demo product API (at most 2 RPCs).
 service ProductService {
-  // GetProduct returns product detail by product id.
   rpc GetProduct (GetProductReq) returns (GetProductResp);
-  // ListProducts returns product list by paging query.
   rpc ListProducts (ListProductsReq) returns (ListProductsResp);
 }
 
 message GetProductReq {
-  // product_id is product unique id.
-  string product_id = 1;
+  int64 id = 1; // 商品主键
 }
 
 message GetProductResp {
-  // product is matched product detail.
   Product product = 1;
 }
 
 message ListProductsReq {
-  // page starts from 1.
-  int32 page = 1;
-  // page_size is requested page size (max 100).
-  int32 page_size = 2;
+  int32 page = 1;      // 页码，从 1 开始
+  int32 page_size = 2; // 每页条数
 }
 
 message ListProductsResp {
-  // products is paged product list.
   repeated Product products = 1;
-  // total is total count for current query.
-  int32 total = 2;
+  int32 total = 2; // 总数
 }
 
 message Product {
-  string product_id = 1;
-  string name = 2;
-  // price is unit price in fen.
-  int64 price = 3;
-  string description = 4;
-  repeated string tags = 5;
+  int64 id = 1;    // 商品主键
+  string name = 2; // 商品名称
+  int64 price = 3; // 单价（分）
 }

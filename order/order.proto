@@ -4,48 +4,33 @@ package order;
 
 option go_package = "github.com/andywang2011/demo-rpc-proto/order;order";
 
-import "order/order_common.proto";
-
-service OrderListService {
-  // OrderList queries order summary list by request filter.
-  rpc OrderList (OrderListReq) returns (OrderListResp);
+// OrderService is a minimal demo order API (at most 2 RPCs).
+service OrderService {
+  // CreateOrder creates one order row.
+  rpc CreateOrder (CreateOrderReq) returns (CreateOrderResp);
+  // GetOrder returns one order by order_id.
+  rpc GetOrder (GetOrderReq) returns (GetOrderResp);
 }
 
-message OrderListReq {
-  // customer_id is the customer unique id.
-  string customer_id = 1;
-  // quantity is the requested quantity filter.
-  int32 quantity = 2;
-  // product is optional product condition.
-  Product product = 3;
-  // tags is optional filtering tags.
-  repeated string tags = 4;
-  // items is optional item conditions.
-  repeated Item items = 5;
-  // extra contains non-breaking extension key-values.
-  map<string, string> extra = 6;
-  // page starts from 1.
-  int32 page = 7;
-  // page_size is requested page size (max 100).
-  int32 page_size = 8;
+message CreateOrderReq {
+  string customer_id = 1; // 客户 ID
+  int64 product_id = 2;   // 商品主键
+  int32 quantity = 3;     // 数量
 }
 
-message OrderListResp {
-  // orders is the paged order summary list.
-  repeated OrderSummary orders = 1;
-  // total is total matching count.
-  int32 total = 2;
+message CreateOrderResp {
+  string order_id = 1;    // 订单号
+  int64 total_price = 2;  // 总价（分）
 }
 
-message OrderSummary {
-  // order_id is order unique id.
-  string order_id = 1;
-  // status is order status.
-  OrderStatus status = 2;
-  // total_price is total amount in fen.
-  int64 total_price = 3;
-  // customer is customer summary info.
-  CustomerInfo customer = 4;
-  // summaries is item level summary list.
-  repeated ItemSummary summaries = 5;
+message GetOrderReq {
+  string order_id = 1; // 订单号
+}
+
+message GetOrderResp {
+  string order_id = 1;    // 订单号
+  string customer_id = 2; // 客户 ID
+  int64 product_id = 3;   // 商品主键
+  int32 quantity = 4;     // 数量
+  int64 total_price = 5;  // 总价（分）
 }

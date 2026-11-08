@@ -1,6 +1,6 @@
 # demo-rpc-proto
 
-Protocol contracts for `demo-rpc-server` and `demo-mcp-client`.
+Protocol contracts for `demo-rpc-server` and callers (`demo-app-api` / `demo-mcp-client`).
 
 Module: `github.com/andywang2011/demo-rpc-proto`
 
@@ -11,12 +11,13 @@ Module: `github.com/andywang2011/demo-rpc-proto`
 - Avoid removing fields that are already in use.
 - Monetary amounts use `int64` fen (smallest currency unit).
 
-## Modules
+## Modules（demo，每模块最多 2 个 RPC）
 
-- `chat/` friend list RPC contracts
-- `order/` order create and order list contracts (idempotency_key on create)
-- `product/` product and SKU detail/list contracts
-- `refund/` refund apply, query, list, and cancel contracts
+| 目录 | Service | RPC |
+|------|---------|-----|
+| `product/` | `ProductService` | `GetProduct`、`ListProducts` |
+| `order/` | `OrderService` | `CreateOrder`、`GetOrder` |
+| `chat/` | `FriendService` | `List`、`Add` |
 
 ## Generate
 
@@ -25,7 +26,7 @@ export PATH="$PATH:$(go env GOPATH)/bin"
 protoc --go_out=. --go_opt=paths=source_relative \
   --go-grpc_out=. --go-grpc_opt=paths=source_relative \
   -I . \
-  order/*.proto product/*.proto chat/*.proto refund/*.proto
+  order/*.proto product/*.proto chat/*.proto
 ```
 
 Consumers depend on this module (local workspace `replace` to `./demo-rpc-proto`).
