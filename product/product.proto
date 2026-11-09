@@ -11,7 +11,8 @@ service ProductService {
 }
 
 message GetProductReq {
-  int64 id = 1; // 商品主键
+  int64 id = 1;    // 商品主键
+  string lang = 2; // 语言，如 zh、en；空则 zh
 }
 
 message GetProductResp {
@@ -21,6 +22,7 @@ message GetProductResp {
 message ListProductsReq {
   int32 page = 1;      // 页码，从 1 开始
   int32 page_size = 2; // 每页条数
+  string lang = 3;     // 语言，如 zh、en；空则 zh
 }
 
 message ListProductsResp {
@@ -30,6 +32,7 @@ message ListProductsResp {
 
 message Product {
   int64 id = 1;    // 商品主键
-  string name = 2; // 商品名称
+  string name = 2; // 商品名称（来自 product_i18n，缺翻译回退主表）
   int64 price = 3; // 单价（分）
+  string lang = 4; // 本次返回使用的语言
 }
