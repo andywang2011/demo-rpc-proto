@@ -1,6 +1,6 @@
 # demo-rpc-proto
 
-Protocol contracts for `demo-rpc-server` and callers (`demo-app-api` / `demo-mcp-client`).
+Protocol contracts for `demo-rpc-server` and callers (`demo-app-api`).
 
 Module: `github.com/andywang2011/demo-rpc-proto`
 

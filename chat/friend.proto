@@ -12,11 +12,14 @@ service FriendService {
 
 message ListReq {
   uint64 user_id = 1; // 用户 ID（也可从 metadata x-user-id 读取）
+  string lang = 2;    // 语言，如 zh、en；空则 zh
 }
 
 message Friend {
   uint64 user_id = 1;   // 用户 ID
   uint64 friend_id = 2; // 好友 ID
+  string name = 3;      // 展示名（来自 friend_i18n）
+  string lang = 4;      // 本次返回使用的语言
 }
 
 message ListResp {
@@ -26,6 +29,8 @@ message ListResp {
 message AddReq {
   uint64 user_id = 1;   // 用户 ID
   uint64 friend_id = 2; // 好友 ID
+  string name = 3;      // 该语言下的展示名
+  string lang = 4;      // 语言，如 zh、en；空则 zh
 }
 
 message AddResp {
