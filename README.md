@@ -17,7 +17,7 @@ Module: `github.com/andywang2011/demo-rpc-proto`
 |------|---------|-----|
 | `product/` | `ProductService` | `GetProduct`、`ListProducts` |
 | `order/` | `OrderService` | `CreateOrder`、`GetOrder` |
-| `chat/` | `FriendService` | `List`、`Add` |
+| `chat/` | `FriendService` | `List` |
 
 ## Generate
 
