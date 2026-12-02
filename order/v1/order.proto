@@ -1,0 +1,36 @@
+syntax = "proto3";
+
+package order.v1;
+
+option go_package = "github.com/andywang2011/demo-rpc-proto/order/v1;orderv1";
+
+// OrderService is a minimal demo order API (at most 2 RPCs).
+service OrderService {
+  // CreateOrder creates one order row.
+  rpc CreateOrder (CreateOrderReq) returns (CreateOrderResp);
+  // GetOrder returns one order by order_id.
+  rpc GetOrder (GetOrderReq) returns (GetOrderResp);
+}
+
+message CreateOrderReq {
+  string customer_id = 1; // 客户 ID
+  int64 product_id = 2;   // 商品主键
+  int32 quantity = 3;     // 数量
+}
+
+message CreateOrderResp {
+  string order_id = 1;    // 订单号
+  int64 total_price = 2;  // 总价（分）
+}
+
+message GetOrderReq {
+  string order_id = 1; // 订单号
+}
+
+message GetOrderResp {
+  string order_id = 1;    // 订单号
+  string customer_id = 2; // 客户 ID
+  int64 product_id = 3;   // 商品主键
+  int32 quantity = 4;     // 数量
+  int64 total_price = 5;  // 总价（分）
+}

@@ -1,0 +1,38 @@
+syntax = "proto3";
+
+package product.v1;
+
+option go_package = "github.com/andywang2011/demo-rpc-proto/product/v1;productv1";
+
+// ProductService is a minimal demo product API (at most 2 RPCs).
+service ProductService {
+  rpc GetProduct (GetProductReq) returns (GetProductResp);
+  rpc ListProducts (ListProductsReq) returns (ListProductsResp);
+}
+
+message GetProductReq {
+  int64 id = 1;    // 商品主键
+  string lang = 2; // 语言，如 zh、en；空则 zh
+}
+
+message GetProductResp {
+  Product product = 1;
+}
+
+message ListProductsReq {
+  int32 page = 1;      // 页码，从 1 开始
+  int32 page_size = 2; // 每页条数
+  string lang = 3;     // 语言，如 zh、en；空则 zh
+}
+
+message ListProductsResp {
+  repeated Product products = 1;
+  int32 total = 2; // 总数
+}
+
+message Product {
+  int64 id = 1;    // 商品主键
+  string name = 2; // 商品名称（来自 product_i18n，缺翻译回退主表）
+  int64 price = 3; // 单价（分）
+  string lang = 4; // 本次返回使用的语言
+}

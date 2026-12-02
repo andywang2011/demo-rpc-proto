@@ -7,6 +7,7 @@
 
 - gRPC 协议契约库，module `github.com/andywang2011/demo-rpc-proto`，是 `demo-rpc-server`（服务端实现）与 `demo-app-api`（出站客户端）的唯一接口事实源。
 - 纯协议定义：每目录一域 = `<域>.proto` + 生成的 `<域>.pb.go`、`<域>_grpc.pb.go`。无 main、无 Makefile、无测试。
+- **双轨：** 遗留包 `product` / `order` / `chat` 仍被 demo 应用引用；未来路径为 `product/v1`、`order/v1`、`chat/v1`（`package *.v1`，`go_package` → `.../<域>/v1;<域>v1`）。`buf.yaml`（STANDARD lint / FILE breaking）+ `buf.gen.yaml`；遗留 proto 在 buf 中 ignore。
 - demo 模块（每模块最多 2 个 RPC）：`product/ProductService`（GetProduct、ListProducts）、`order/OrderService`（CreateOrder、GetOrder）、`chat/FriendService`（List）。
 
 ## 2. 兼容性规则（红线）
@@ -19,18 +20,23 @@
 ## 3. Commands
 
 ```bash
-# 重新生成 Go 代码（改 .proto 后必跑；需 protoc + protoc-gen-go + protoc-gen-go-grpc）
+# 推荐：buf（需 buf + protoc-gen-go + protoc-gen-go-grpc）
 export PATH="$PATH:$(go env GOPATH)/bin"
+buf lint && buf generate
+
+# 或 protoc（含 v1）
 protoc --go_out=. --go_opt=paths=source_relative \
   --go-grpc_out=. --go-grpc_opt=paths=source_relative \
   -I . \
-  order/*.proto product/*.proto chat/*.proto
+  order/*.proto product/*.proto chat/*.proto \
+  order/v1/*.proto product/v1/*.proto chat/v1/*.proto
 
 go build ./...   # 编译校验
 ```
 
-- `option go_package = "github.com/andywang2011/demo-rpc-proto/<域>;<域>"`（paths=source_relative + 分包，勿改）。
-- 消费方依赖已发布 tag；本地联调用 go.work，**不加 replace、不改应用侧 go.mod**。
+- 遗留：`option go_package = "github.com/andywang2011/demo-rpc-proto/<域>;<域>"`。
+- v1：`option go_package = "github.com/andywang2011/demo-rpc-proto/<域>/v1;<域>v1"`。
+- 消费方依赖已发布 tag；本地联调用 go.work，**不加 replace、不改应用侧 go.mod**（本次未改 demo 应用 import）。
 
 ## 4. 新增 / 修改流程
 

@@ -1,0 +1,26 @@
+syntax = "proto3";
+
+package chat.v1;
+
+option go_package = "github.com/andywang2011/demo-rpc-proto/chat/v1;chatv1";
+
+// FriendService is a minimal demo chat friend API (at most 2 RPCs).
+service FriendService {
+  rpc List (ListReq) returns (ListResp);
+}
+
+message ListReq {
+  uint64 user_id = 1; // 用户 ID（也可从 metadata x-user-id 读取）
+  string lang = 2;    // 语言，如 zh、en；空则 zh
+}
+
+message Friend {
+  uint64 user_id = 1;   // 用户 ID
+  uint64 friend_id = 2; // 好友 ID
+  string name = 3;      // 展示名（来自 friend_i18n）
+  string lang = 4;      // 本次返回使用的语言
+}
+
+message ListResp {
+  repeated Friend friends = 1;
+}
