@@ -31,7 +31,7 @@ const (
 type OrderServiceClient interface {
 	// CreateOrder creates one order row.
 	CreateOrder(ctx context.Context, in *CreateOrderReq, opts ...grpc.CallOption) (*CreateOrderResp, error)
-	// GetOrder returns one order by order_id.
+	// GetOrder returns one of the caller's own orders by order_id; others are NotFound.
 	GetOrder(ctx context.Context, in *GetOrderReq, opts ...grpc.CallOption) (*GetOrderResp, error)
 }
 
@@ -71,7 +71,7 @@ func (c *orderServiceClient) GetOrder(ctx context.Context, in *GetOrderReq, opts
 type OrderServiceServer interface {
 	// CreateOrder creates one order row.
 	CreateOrder(context.Context, *CreateOrderReq) (*CreateOrderResp, error)
-	// GetOrder returns one order by order_id.
+	// GetOrder returns one of the caller's own orders by order_id; others are NotFound.
 	GetOrder(context.Context, *GetOrderReq) (*GetOrderResp, error)
 	mustEmbedUnimplementedOrderServiceServer()
 }
