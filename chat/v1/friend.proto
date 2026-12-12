@@ -10,7 +10,7 @@ service FriendService {
 }
 
 message ListReq {
-  uint64 user_id = 1; // 用户 ID（也可从 metadata x-user-id 读取）
+  uint64 user_id = 1; // 可选；用户身份只取已认证服务传入的 metadata x-user-id，两者不一致返回 PermissionDenied
   string lang = 2;    // 语言，如 zh、en；空则 zh
 }
 

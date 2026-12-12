@@ -14,7 +14,4 @@ lint:
 breaking:
   use:
     - FILE
-  ignore:
-    - product/product.proto
-    - order/order.proto
-    - chat/friend.proto
+  # The unversioned packages are the ones in service: they are checked too.

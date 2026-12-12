@@ -23,7 +23,7 @@ const (
 
 type ListReq struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	UserId        uint64                 `protobuf:"varint,1,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"` // 用户 ID（也可从 metadata x-user-id 读取）
+	UserId        uint64                 `protobuf:"varint,1,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"` // 可选；用户身份只取已认证服务传入的 metadata x-user-id，两者不一致返回 PermissionDenied
 	Lang          string                 `protobuf:"bytes,2,opt,name=lang,proto3" json:"lang,omitempty"`                    // 语言，如 zh、en；空则 zh
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
