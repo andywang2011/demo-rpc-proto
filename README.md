@@ -10,6 +10,11 @@ Module: `github.com/andywang2011/demo-rpc-proto`
 | `order/v1` | `OrderService` | `CreateOrder`, `GetOrder` |
 | `chat/v1` | `FriendService` | `ListFriends` |
 
+It is delivered together with the service (demo-rpc-server), which implements it. To give
+both repositories your own module paths and names, run the rename tool from the service
+repository: `go run ./scripts/rename ...` (see its `docs/GETTING_STARTED.md`). It also
+regenerates the code here.
+
 ## Use
 
 ```go
@@ -43,3 +48,7 @@ Conventions (naming, validation, pagination, idempotency, personal data, evoluti
 
 Within `v1` fields and RPCs are only added; removed fields are `reserved`. Incompatible changes
 go to a new version package served alongside `v1`. Releases are listed in [CHANGELOG.md](CHANGELOG.md).
+
+## License
+
+Commercial software, licensed together with the service: see [LICENSE](LICENSE).

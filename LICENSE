@@ -1,0 +1,153 @@
+rpc-server Commercial License
+Version 1.0 — DRAFT, not yet reviewed by counsel
+
+Copyright (c) 2026 [LICENSOR LEGAL NAME]. All rights reserved.
+
+This is a commercial license, not an open-source license. By downloading,
+copying or using the Software you agree to these terms. If you do not agree,
+do not use the Software.
+
+1. DEFINITIONS
+
+"Software" means the rpc-server service and its companion contract
+repository rpc-proto, delivered together: their source code, generated code,
+configuration, scripts, documentation and other files, including any Updates
+you receive. This license covers both; each copy of either carries it.
+
+"Licensor" means [LICENSOR LEGAL NAME], [ADDRESS].
+
+"You" means the person (Individual License) or the legal entity (Team
+License) that purchased a license, as named on the purchase record.
+
+"Individual License" lets one named natural person use the Software.
+
+"Team License" lets one legal entity use the Software, through any number
+of its employees and individual contractors working for it.
+
+"Authorized Users" means, for an Individual License, the person named on the
+purchase; for a Team License, the entity's employees and individual
+contractors while they work for the entity.
+
+"End Product" means a software application or service you build with the
+Software that adds substantial functionality of its own, such as a backend
+service of your product, a client's system, or an internal tool. The
+Software used as, or as the main part of, a template, starter kit,
+boilerplate, framework or code generator is not an End Product.
+
+"Updates" means new versions of the Software the Licensor makes available to
+you during the update period stated at purchase.
+
+2. LICENSE GRANT
+
+Subject to these terms and to payment of the applicable fee, the Licensor
+grants You a perpetual, worldwide, non-exclusive, non-transferable license
+for Your Authorized Users to:
+
+  a) use, copy and modify the Software;
+  b) create any number of End Products with the Software;
+  c) compile, deploy, operate and sell End Products, including as hosted
+     services and in binary form, without limit on users, servers or
+     revenue.
+
+3. RESTRICTIONS
+
+You may not, and may not let others:
+
+  a) distribute, publish, sell, sublicense, rent or share the Software or
+     any substantial part of its source code, modified or not, except as
+     allowed in section 4;
+  b) make the source code publicly available, including in a public
+     repository, a public package registry, a gist or a code-sharing site;
+  c) use the Software to create a product that competes with it, such as a
+     template, starter kit, boilerplate, framework or code generator, or
+     offer it as part of one;
+  d) let anyone other than Your Authorized Users access the source code,
+     except as allowed in section 4;
+  e) remove or alter copyright notices, license notices or license
+     identifiers in the Software.
+
+Keeping the source in a private repository, a private CI system or a
+private container registry that only Your Authorized Users can access is
+allowed.
+
+4. CLIENT WORK
+
+You may build End Products for Your clients. You may deliver the source code
+of such an End Product, including the parts of the Software it contains, to
+the client that commissioned it, provided that:
+
+  a) the client receives it only as part of that End Product;
+  b) the client is bound in writing not to redistribute the Software's
+     source code or use it to create other products; and
+  c) the client does not thereby obtain a license to create new End
+     Products with the Software (that requires its own license).
+
+5. INDIVIDUAL LICENSE LIMITS
+
+An Individual License is personal to the named person. It may be used for
+work done for an employer or client, but it does not license the employer,
+the client or their other staff. A team of more than one developer working
+with the Software needs a Team License.
+
+6. THIRD-PARTY COMPONENTS
+
+The Software depends on third-party open-source components, which are
+licensed under their own terms (listed in THIRD_PARTY_LICENSES). This
+license does not limit Your rights under those licenses, and those licenses
+do not apply to the Software itself.
+
+7. UPDATES AND SUPPORT
+
+Updates are provided for the period stated at purchase. When it ends, You
+keep the right to use every version You received during it. Support, if
+any, is as described at purchase.
+
+8. OWNERSHIP
+
+The Software is licensed, not sold. The Licensor keeps all rights, title and
+interest in the Software. You own the code You write and Your End Products,
+except for the parts of the Software they contain, which stay under this
+license.
+
+9. TERMINATION
+
+This license ends automatically if You breach it and do not cure the breach
+within 30 days of written notice. On termination You must stop using the
+Software and delete all copies of its source code. End Products already
+deployed before termination, other than through a breach of section 3, may
+continue to be operated.
+
+10. DISCLAIMER OF WARRANTY
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NON-INFRINGEMENT. YOU ARE RESPONSIBLE
+FOR THE SECURITY, CONFIGURATION AND OPERATION OF YOUR END PRODUCTS.
+
+11. LIMITATION OF LIABILITY
+
+TO THE MAXIMUM EXTENT PERMITTED BY LAW, THE LICENSOR SHALL NOT BE LIABLE FOR
+ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL OR PUNITIVE DAMAGES, OR FOR
+LOSS OF PROFITS, REVENUE, DATA OR BUSINESS, ARISING OUT OF OR RELATED TO THE
+SOFTWARE. THE LICENSOR'S TOTAL LIABILITY SHALL NOT EXCEED THE AMOUNT YOU PAID
+FOR THE LICENSE. Nothing in this license limits liability that cannot be
+limited under applicable law.
+
+12. GOVERNING LAW
+
+This license is governed by the laws of [JURISDICTION], without regard to its
+conflict-of-laws rules. The courts of [VENUE] have exclusive jurisdiction,
+except that the Licensor may seek injunctive relief in any court.
+
+13. GENERAL
+
+This license is the entire agreement about the Software and supersedes any
+other terms. If a provision is unenforceable, the rest remains in effect.
+You may not assign this license without the Licensor's written consent,
+except to a successor of Your entire business that agrees to these terms.
+
+License ID: [LICENSE-ID]
+Licensed to: [LICENSEE NAME]
+License type: [Individual | Team]
+
+Contact: [EMAIL]
