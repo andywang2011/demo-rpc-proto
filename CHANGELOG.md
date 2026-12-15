@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased] (planned v0.3.0)
+## [v0.3.0] - 2026-12-15
 
 Breaking: the contract is redesigned before the first launch. Consumers update their imports and
 calls in the same step.
