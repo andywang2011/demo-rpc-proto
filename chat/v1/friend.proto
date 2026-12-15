@@ -2,25 +2,47 @@ syntax = "proto3";
 
 package chat.v1;
 
-option go_package = "github.com/andywang2011/demo-rpc-proto/chat/v1;chatv1";
+import "buf/validate/validate.proto";
 
-// FriendService is a minimal demo chat friend API (at most 2 RPCs).
+// FriendService lists the calling user's friends. The user is the one the
+// calling service authenticated (its signed user assertion), never a field of
+// the request.
 service FriendService {
-  rpc List (ListReq) returns (ListResp);
+  // ListFriends returns the user's friends ordered by friend id, one page at
+  // a time.
+  rpc ListFriends(ListFriendsRequest) returns (ListFriendsResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
 }
 
-message ListReq {
-  uint64 user_id = 1; // 可选；用户身份只取已认证服务传入的 metadata x-user-id，两者不一致返回 PermissionDenied
-  string lang = 2;    // 语言，如 zh、en；空则 zh
-}
-
+// Friend is one friend of the user.
 message Friend {
-  uint64 user_id = 1;   // 用户 ID
-  uint64 friend_id = 2; // 好友 ID
-  string name = 3;      // 展示名（来自 friend_i18n）
-  string lang = 4;      // 本次返回使用的语言
+  // The friend's user id.
+  uint64 friend_id = 1;
+  // Display name in language_code.
+  string display_name = 2 [debug_redact = true];
+  // BCP 47 language of display_name.
+  string language_code = 3;
 }
 
-message ListResp {
+message ListFriendsRequest {
+  // Friends per page, 1-100. 0: the service default (20).
+  int32 page_size = 1 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 100
+  }];
+  // next_page_token of the previous response; empty for the first page.
+  string page_token = 2 [(buf.validate.field).string.max_len = 512];
+  // BCP 47 language for display names. Empty: the service default.
+  string language_code = 3 [
+    (buf.validate.field).ignore = IGNORE_IF_ZERO_VALUE,
+    (buf.validate.field).string.max_len = 35,
+    (buf.validate.field).string.pattern = "^[A-Za-z]{2,3}(-[A-Za-z0-9]{2,8})*$"
+  ];
+}
+
+message ListFriendsResponse {
   repeated Friend friends = 1;
+  // Token for the next page; empty on the last page.
+  string next_page_token = 2;
 }

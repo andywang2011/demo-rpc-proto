@@ -2,37 +2,66 @@ syntax = "proto3";
 
 package product.v1;
 
-option go_package = "github.com/andywang2011/demo-rpc-proto/product/v1;productv1";
+import "buf/validate/validate.proto";
 
-// ProductService is a minimal demo product API (at most 2 RPCs).
+// ProductService serves the product catalog.
 service ProductService {
-  rpc GetProduct (GetProductReq) returns (GetProductResp);
-  rpc ListProducts (ListProductsReq) returns (ListProductsResp);
+  // GetProduct returns one product. NOT_FOUND when it does not exist.
+  rpc GetProduct(GetProductRequest) returns (GetProductResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
+  // ListProducts returns products ordered by id, one page at a time.
+  rpc ListProducts(ListProductsRequest) returns (ListProductsResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
 }
 
-message GetProductReq {
-  int64 id = 1;    // 商品主键
-  string lang = 2; // 语言，如 zh、en；空则 zh
+// Product is one catalog entry.
+message Product {
+  // Product id.
+  int64 id = 1;
+  // Name in language_code; the base name when no translation exists.
+  string name = 2;
+  // Unit price in the smallest currency unit (cents).
+  int64 price = 3;
+  // BCP 47 language of name, e.g. "en".
+  string language_code = 4;
 }
 
-message GetProductResp {
+message GetProductRequest {
+  // Product id.
+  int64 id = 1 [(buf.validate.field).int64.gt = 0];
+  // BCP 47 language for the name, e.g. "en" or "es". Empty: the service default.
+  string language_code = 2 [
+    (buf.validate.field).ignore = IGNORE_IF_ZERO_VALUE,
+    (buf.validate.field).string.max_len = 35,
+    (buf.validate.field).string.pattern = "^[A-Za-z]{2,3}(-[A-Za-z0-9]{2,8})*$"
+  ];
+}
+
+message GetProductResponse {
   Product product = 1;
 }
 
-message ListProductsReq {
-  int32 page = 1;      // 页码，从 1 开始
-  int32 page_size = 2; // 每页条数
-  string lang = 3;     // 语言，如 zh、en；空则 zh
+message ListProductsRequest {
+  // Products per page, 1-100. 0: the service default (20).
+  int32 page_size = 1 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 100
+  }];
+  // next_page_token of the previous response; empty for the first page.
+  // Opaque: pass it back unchanged, with the same other fields.
+  string page_token = 2 [(buf.validate.field).string.max_len = 512];
+  // BCP 47 language for the names. Empty: the service default.
+  string language_code = 3 [
+    (buf.validate.field).ignore = IGNORE_IF_ZERO_VALUE,
+    (buf.validate.field).string.max_len = 35,
+    (buf.validate.field).string.pattern = "^[A-Za-z]{2,3}(-[A-Za-z0-9]{2,8})*$"
+  ];
 }
 
-message ListProductsResp {
+message ListProductsResponse {
   repeated Product products = 1;
-  int32 total = 2; // 总数
-}
-
-message Product {
-  int64 id = 1;    // 商品主键
-  string name = 2; // 商品名称（来自 product_i18n，缺翻译回退主表）
-  int64 price = 3; // 单价（分）
-  string lang = 4; // 本次返回使用的语言
+  // Token for the next page; empty on the last page.
+  string next_page_token = 2;
 }

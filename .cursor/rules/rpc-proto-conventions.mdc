@@ -1,51 +1,17 @@
 ---
-description: demo-rpc-proto conventions for AI and contributors
+description: demo-rpc-proto contract conventions
 globs:
   - "demo-rpc-proto/**/*"
 ---
 
-# demo-rpc-proto 约定
+# demo-rpc-proto conventions
 
-事实源见 [CLAUDE.md](../../CLAUDE.md)；本文件为可执行浓缩版。
+Full rules: [CLAUDE.md](../../CLAUDE.md). Template: `.claude/skills/rpc-proto-scaffold/SKILL.md`.
 
-## 兼容性红线
-
-- 字段号只增不改不删；在用字段可标 `deprecated` 保留；service/RPC 名不改，新 RPC 只追加。
-- 金额一律 `int64` 分；时间戳用 int64 Unix 秒或 google.protobuf.Timestamp（与现有保持一致）。
-- `*.pb.go`、`*_grpc.pb.go` 生成代码**禁手改**。
-
-## proto 模板
-
-```protobuf
-syntax = "proto3";
-
-package order; // 与目录同名
-
-option go_package = "github.com/andywang2011/demo-rpc-proto/order;order";
-
-// OrderService is a minimal demo order API (at most 2 RPCs).
-service OrderService {
-  // CreateOrder creates one order row.
-  rpc CreateOrder (CreateOrderReq) returns (CreateOrderResp);
-}
-
-message CreateOrderReq {
-  string customer_id = 1; // 客户 ID（中文注释）
-}
-```
-
-- 每域最多 2 个 RPC（demo 约束）；Req/Resp message 与 RPC 一一对应；注释中文。
-
-## 生成与验证
-
-```bash
-export PATH="$PATH:$(go env GOPATH)/bin"
-protoc --go_out=. --go_opt=paths=source_relative \
-  --go-grpc_out=. --go-grpc_opt=paths=source_relative \
-  -I . order/*.proto product/*.proto chat/*.proto   # 新域追加 <域>/*.proto
-go build ./...
-```
-
-## 发版
-
-- 改 proto = 改对外行为：更新 CHANGELOG（如有）、提醒人打 tag；应用侧由人升级依赖后适配，agent 不改应用侧 go.mod、不加 replace。
+- Packages `<domain>.v1`; no `go_package` option (buf managed mode). Messages `<Rpc>Request` / `<Rpc>Response`.
+- No current-user field in requests; the server reads the signed user assertion.
+- Every request field has a `buf.validate` rule; personal data has `[debug_redact = true]`.
+- Lists: `page_size` + `page_token` → `next_page_token`. Creates: `request_id` (UUID, required).
+- Money `int64` cents; time `google.protobuf.Timestamp`; language `language_code` (BCP 47). English comments.
+- Within v1 only add; removed fields are `reserved`; incompatible changes go to `v2`.
+- `*.pb.go` is generated: never edit. Gate: `make check`; before release `make breaking`.

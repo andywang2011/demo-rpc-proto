@@ -1,17 +1,12 @@
-# buf lint + breaking for demo-rpc-proto.
-# Legacy unversioned packages (product/, order/, chat/) are ignored so
-# STANDARD lint (PACKAGE_VERSION_SUFFIX) applies to v1+ only.
+# Lint, breaking-change and dependency settings for the RPC contract.
 version: v2
 modules:
   - path: .
+deps:
+  - buf.build/bufbuild/protovalidate
 lint:
   use:
     - STANDARD
-  ignore:
-    - product/product.proto
-    - order/order.proto
-    - chat/friend.proto
 breaking:
   use:
     - FILE
-  # The unversioned packages are the ones in service: they are checked too.

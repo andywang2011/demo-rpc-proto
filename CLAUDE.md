@@ -1,51 +1,68 @@
-# demo-rpc-proto AI 开发上下文
+# demo-rpc-proto: AI context
 
-> 单一事实源（中文）。`AGENTS.md` 是指向本文件的符号链接，Claude / Cursor / Trae 共用。
-> monorepo 规则（go.work、go-* 发布规则、工作规则）见 [../AGENTS.md](../AGENTS.md)；本模块是**已发布的协议库**（同 go-* 规则），应用侧依赖已发布版本，go.work 仅本地联调。
+> Single source of truth for AI tools; `AGENTS.md` links here. Monorepo rules: [../AGENTS.md](../AGENTS.md).
+> This is a **published module**: consumers depend on a release tag; `go.work` is for local work only.
 
-## 1. 项目定位
+## What it is
 
-- gRPC 协议契约库，module `github.com/andywang2011/demo-rpc-proto`，是 `demo-rpc-server`（服务端实现）与 `demo-app-api`（出站客户端）的唯一接口事实源。
-- 纯协议定义：每目录一域 = `<域>.proto` + 生成的 `<域>.pb.go`、`<域>_grpc.pb.go`。无 main、无 Makefile、无测试。
-- **双轨：** 遗留包 `product` / `order` / `chat` 仍被 demo 应用引用；未来路径为 `product/v1`、`order/v1`、`chat/v1`（`package *.v1`，`go_package` → `.../<域>/v1;<域>v1`）。`buf.yaml`（STANDARD lint / FILE breaking）+ `buf.gen.yaml`；遗留 proto 在 buf 中 ignore。
-- demo 模块（每模块最多 2 个 RPC）：`product/ProductService`（GetProduct、ListProducts）、`order/OrderService`（CreateOrder、GetOrder）、`chat/FriendService`（List）。
+The gRPC contract between `demo-rpc-server` (implements it) and its callers (`demo-app-api`).
+Module `github.com/andywang2011/demo-rpc-proto`. One directory per domain and version:
 
-## 2. 兼容性规则（红线）
+| File | Package | Service: RPCs |
+|------|---------|---------------|
+| `product/v1/product.proto` | `product.v1` / Go `productv1` | `ProductService`: `GetProduct`, `ListProducts` |
+| `order/v1/order.proto` | `order.v1` / Go `orderv1` | `OrderService`: `CreateOrder`, `GetOrder` |
+| `chat/v1/friend.proto` | `chat.v1` / Go `chatv1` | `FriendService`: `ListFriends` |
 
-- **已有字段号永不改**；新字段只用新字段号；在用字段不删除（可标注 deprecated 保留）。
-- RPC 名、service 名不改；新增 RPC 只追加。
-- 金额一律 `int64` 分（最小货币单位）；注释用中文说明字段含义。
-- **`*.pb.go` / `*_grpc.pb.go` 是生成代码，禁手改**（根 AGENTS.md 规则）。
+The demo keeps each service small on purpose; a real service has as many RPCs as it needs.
 
-## 3. Commands
+## Commands
+
+Only Go is needed: buf and the plugins run through `go run` at pinned versions.
 
 ```bash
-# 推荐：buf（需 buf + protoc-gen-go + protoc-gen-go-grpc）
-export PATH="$PATH:$(go env GOPATH)/bin"
-buf lint && buf generate
-
-# 或 protoc（含 v1）
-protoc --go_out=. --go_opt=paths=source_relative \
-  --go-grpc_out=. --go-grpc_opt=paths=source_relative \
-  -I . \
-  order/*.proto product/*.proto chat/*.proto \
-  order/v1/*.proto product/v1/*.proto chat/v1/*.proto
-
-go build ./...   # 编译校验
+make generate   # .proto -> *.pb.go (buf generate)
+make format     # buf format -w
+make check      # gate: lint + format + generated code current + build + contract tests
+make breaking   # against the last release tag; run before every release
+make deps       # refresh buf.lock (protovalidate)
 ```
 
-- 遗留：`option go_package = "github.com/andywang2011/demo-rpc-proto/<域>;<域>"`。
-- v1：`option go_package = "github.com/andywang2011/demo-rpc-proto/<域>/v1;<域>v1"`。
-- 消费方依赖已发布 tag；本地联调用 go.work，**不加 replace、不改应用侧 go.mod**（本次未改 demo 应用 import）。
+`*.pb.go` and `*_grpc.pb.go` are generated: never edit them. `go_package` is set by buf managed
+mode (`buf.gen.yaml`), not in the files; to rename the Go module change `go_package_prefix` there.
 
-## 4. 新增 / 修改流程
+## Writing a contract (rules `make check` enforces or reviewers check)
 
-1. 新域：建 `<域>/<域>.proto`（`syntax = "proto3"`；package 与目录同名；go_package 按上述模板；service 注释写明用途与每 RPC 职责）。
-2. 新 RPC/字段：在现有 proto 内追加（遵守 §2 兼容规则）。
-3. protoc 重新生成 → `go build ./...`。
-4. 改了对外行为：同步更新本模块 CHANGELOG.md（如有），提醒人打 tag 发版；应用侧（demo-rpc-server / demo-app-api）由人升级版本后适配。
+- **Names** (buf STANDARD lint, Google AIPs): `package <domain>.v1`; RPC `VerbNoun`; messages
+  `<Rpc>Request` / `<Rpc>Response`, each used by one RPC; the resource in its own message
+  (`Order`), returned as a field (`GetOrderResponse.order`). Fields `lower_snake_case`.
+- **Identity**: never put the current user in a request (`user_id`, `customer_id`). The server takes
+  it from the caller's signed user assertion. IDs of *other* resources are fine.
+- **Validation**: every request field gets a `buf.validate` rule (ids `> 0`, lengths, enums, `uuid`);
+  optional fields add `ignore = IGNORE_IF_ZERO_VALUE`. The server rejects invalid requests with
+  `INVALID_ARGUMENT` before the handler runs. Add a case to `internal/contract/contract_test.go`.
+- **Lists**: `page_size` (0 = default, max 100) + `page_token` (opaque, max 512 bytes) in;
+  `repeated <resource>` + `next_page_token` (empty on the last page) out. No page numbers, no total.
+- **Creates / side effects**: `string request_id` (UUID, required). Retrying with the same id
+  returns the first result. Mark the RPC `option idempotency_level = IDEMPOTENT;` reads
+  `NO_SIDE_EFFECTS`.
+- **Personal data** (names, emails, phone numbers, addresses, customer ids): `[debug_redact = true]`.
+  Go's protobuf runtime does not hide these on print; demo-rpc-server strips them from logs by this
+  option, and the contract test lists them.
+- **Money**: `int64` in the smallest currency unit (cents). **Time**: `google.protobuf.Timestamp`.
+  **Language**: `language_code`, BCP 47 (`en`, `es-ES`).
+- **Comments**: English, on every service, RPC, message and field; say what NOT_FOUND etc. mean.
 
-## 5. 消费方
+## Evolving a contract
 
-- 服务端实现：demo-rpc-server（`order`/`product`/`chat` service 实现 + token/mTLS 鉴权）。
-- 出站客户端：demo-app-api（`rpc.*` 配置，grpcclient 封装，默认关闭）。
+- Within `v1`: only add. Never change a field number, type or name; never reuse a number. To
+  remove a field: `reserved <number>; reserved "<name>";`. Mark replaced items `deprecated = true`.
+- An incompatible change goes to a new package (`order/v2/`) served next to `v1` until callers move.
+- `make breaking` must pass before tagging. After a change, update [CHANGELOG.md](CHANGELOG.md),
+  tell the human to tag a release, and list the consumers to update (they bump the version
+  themselves: never edit their go.mod or add `replace`).
+
+## Consumers
+
+- Server: [../demo-rpc-server](../demo-rpc-server) (controllers implement `<Service>Server`).
+- Caller: [../demo-app-api](../demo-app-api) (`pkg/grpcclient`, `repository/rpc`).

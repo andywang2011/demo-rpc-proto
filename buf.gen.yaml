@@ -1,8 +1,20 @@
+# Code generation. Plugins run through `go run` at pinned versions, so every
+# machine produces the same code without installing anything.
+#
+# Renaming the Go module: change go_package_prefix below (and go.mod), then
+# `make generate`.
 version: v2
+managed:
+  enabled: true
+  disable:
+    - module: buf.build/bufbuild/protovalidate
+  override:
+    - file_option: go_package_prefix
+      value: github.com/andywang2011/demo-rpc-proto
 plugins:
-  - local: protoc-gen-go
+  - local: ["go", "run", "google.golang.org/protobuf/cmd/protoc-gen-go@v1.36.12"]
     out: .
     opt: paths=source_relative
-  - local: protoc-gen-go-grpc
+  - local: ["go", "run", "google.golang.org/grpc/cmd/protoc-gen-go-grpc@v1.6.2"]
     out: .
     opt: paths=source_relative
