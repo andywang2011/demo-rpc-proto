@@ -1,7 +1,7 @@
 rpc-server Commercial License
 Version 1.0 — DRAFT, not yet reviewed by counsel
 
-Copyright (c) 2026 [LICENSOR LEGAL NAME]. All rights reserved.
+Copyright (c) 2026 Perry Wang. All rights reserved.
 
 This is a commercial license, not an open-source license. By downloading,
 copying or using the Software you agree to these terms. If you do not agree,
@@ -14,7 +14,7 @@ repository rpc-proto, delivered together: their source code, generated code,
 configuration, scripts, documentation and other files, including any Updates
 you receive. This license covers both; each copy of either carries it.
 
-"Licensor" means [LICENSOR LEGAL NAME], [ADDRESS].
+"Licensor" means Perry Wang, an individual, reachable at madrid.andy.wang@gmail.com.
 
 "You" means the person (Individual License) or the legal entity (Team
 License) that purchased a license, as named on the purchase record.
@@ -135,9 +135,11 @@ limited under applicable law.
 
 12. GOVERNING LAW
 
-This license is governed by the laws of [JURISDICTION], without regard to its
-conflict-of-laws rules. The courts of [VENUE] have exclusive jurisdiction,
-except that the Licensor may seek injunctive relief in any court.
+This license is governed by the laws of Spain, without regard to its
+conflict-of-laws rules. The courts of Madrid, Spain have exclusive
+jurisdiction, except that the Licensor may seek injunctive relief in any
+court. If You are a consumer, this does not deprive You of the protection
+of the mandatory laws, or of the courts, of Your country of residence.
 
 13. GENERAL
 
@@ -150,4 +152,4 @@ License ID: [LICENSE-ID]
 Licensed to: [LICENSEE NAME]
 License type: [Individual | Team]
 
-Contact: [EMAIL]
+Contact: madrid.andy.wang@gmail.com
