@@ -1,6 +1,7 @@
 # demo-rpc-proto: AI context
 
-> Single source of truth for AI tools; `AGENTS.md` links here. Monorepo rules: [../AGENTS.md](../AGENTS.md).
+> Single source of truth for AI tools; `AGENTS.md` links here. This repository is
+> self-contained: it depends on no document outside its own checkout.
 > This is a **published module**: consumers depend on a release tag; `go.work` is for local work only.
 
 ## What it is
